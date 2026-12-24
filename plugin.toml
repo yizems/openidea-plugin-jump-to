@@ -1,6 +1,6 @@
 id = "jump-to"
 name = "Jump To"
-version = "0.1.1"
+version = "0.1.0"
 description = "Open the current project and file at the same line in another IDE from the editor context menu."
 authors = ["yz"]
 engines.openidea = "^1.26"

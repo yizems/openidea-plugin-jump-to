@@ -48,7 +48,8 @@ const PY_DETACH: &str = concat!(
 
 /// Finds an approved interpreter. `preference` is the `bridge` setting
 /// (`auto` tries python3 → sh → cmd). Probes are bounded to 200 ms each so a
-/// slow interpreter cannot consume the plugin's 5 s command budget.
+/// slow interpreter cannot consume the plugin's 5 s command budget; a probe
+/// still running at the deadline counts as available (approved and spawned).
 pub fn detect(preference: &str) -> Result<Interpreter, Error> {
     let order: Vec<Interpreter> = if let Some(specific) = Interpreter::from_name(preference) {
         vec![specific]
@@ -58,13 +59,18 @@ pub fn detect(preference: &str) -> Result<Interpreter, Error> {
     for candidate in order {
         let probe: Vec<String> = match candidate {
             Interpreter::Python3 => vec!["-c".into(), String::new()],
-            Interpreter::Sh => vec!["-c".into(), ":".into()],
+            // macOS has no `setsid`; probe the real launch command so `sh` is
+            // skipped there instead of failing on every Jump To invocation.
+            Interpreter::Sh => vec![
+                "-c".into(),
+                "setsid true </dev/null >/dev/null 2>&1 &".into(),
+            ],
             Interpreter::Cmd => vec!["/c".into(), "exit".into(), "0".into()],
         };
         let cmd = Command::new(candidate.program()).args(probe);
         if let Ok(child) = host::start(&cmd, None)
             && let Ok(chunk) = child.wait(200)
-            && chunk.status == Some(0)
+            && matches!(chunk.status, Some(0) | None)
         {
             return Ok(candidate);
         }
@@ -115,7 +121,11 @@ fn bridge_args(interpreter: Interpreter, exe: &str, args: &[String]) -> Vec<Stri
             argv.extend(["-c".into(), cmd]);
         }
         Interpreter::Cmd => {
-            argv.extend(["/c".into(), "start".into(), String::new(), exe]);
+            // `/b` runs the target in the hidden console of `cmd /c` (the host
+            // spawns it with CREATE_NO_WINDOW) instead of opening a new console
+            // window for `.cmd` / `.bat` launchers. `start` still returns at
+            // once, so the IDE outlives the short-lived `cmd` process.
+            argv.extend(["/c".into(), "start".into(), String::new(), "/b".into(), exe]);
             argv.extend(args);
         }
     }
@@ -170,9 +180,9 @@ mod tests {
     }
 
     #[test]
-    fn cmd_uses_start_with_empty_title() {
+    fn cmd_uses_start_without_new_window() {
         let argv = bridge_args(Interpreter::Cmd, "Code.exe", &["/proj".into()]);
-        assert_eq!(argv, ["/c", "start", "", "Code.exe", "/proj"]);
+        assert_eq!(argv, ["/c", "start", "", "/b", "Code.exe", "/proj"]);
     }
 
     #[test]

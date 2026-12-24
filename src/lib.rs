@@ -19,8 +19,9 @@ use openidea_plugin::{
 #[derive(Default)]
 struct JumpTo {
     interpreter: Option<Interpreter>,
-    /// Kept alive so the host does not kill the interpreter before it detaches the IDE.
-    child: Option<Child>,
+    /// Kept alive so the host does not kill an interpreter before it detaches
+    /// its IDE; capped below the host's 8-process limit.
+    children: Vec<Child>,
 }
 
 impl JumpTo {
@@ -59,9 +60,18 @@ impl JumpTo {
                 }
             },
         };
-        let child = launch(interpreter, &exe, &args)?;
+        let child = match launch(interpreter, &exe, &args) {
+            Ok(child) => child,
+            Err(err) => {
+                self.interpreter = None;
+                return Err(err);
+            }
+        };
         self.interpreter = Some(interpreter);
-        self.child = Some(child);
+        if self.children.len() >= 7 {
+            self.children.remove(0);
+        }
+        self.children.push(child);
         Ok(Some(format!("{}: {}", app.name, path)))
     }
 }
