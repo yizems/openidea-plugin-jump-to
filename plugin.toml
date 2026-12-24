@@ -1,0 +1,230 @@
+id = "jump-to"
+name = "Jump To"
+version = "0.1.0"
+description = "Open the current project and file at the same line in another IDE from the editor context menu."
+authors = ["yz"]
+engines.openidea = "^1.26"
+wasm = "dist/plugin.wasm"
+activation = ["on-startup-finished", "on-event:settings-changed"]
+
+[capabilities]
+required = ["editor.read", "project.read"]
+optional = ["process:python3", "process:sh", "process:cmd"]
+
+[capabilities.reasons]
+"process:python3" = "Runs a short detached command to open another IDE; approve one interpreter on your platform."
+"process:sh" = "Runs a short detached command to open another IDE (Linux)."
+"process:cmd" = "Runs a short detached command to open another IDE (Windows, without Python)."
+
+[contributes.settings]
+title = "Jump To"
+group = "tools"
+schema = "settings.json"
+
+[[contributes.commands]]
+id = "open-settings"
+title = "Jump To: Open Settings"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "open-permissions"
+title = "Jump To: Open Permissions"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "idea"
+submenu = "Jump To"
+when = "plugin.jump-to.show-idea"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "pycharm"
+submenu = "Jump To"
+when = "plugin.jump-to.show-pycharm"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "webstorm"
+submenu = "Jump To"
+when = "plugin.jump-to.show-webstorm"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "goland"
+submenu = "Jump To"
+when = "plugin.jump-to.show-goland"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "clion"
+submenu = "Jump To"
+when = "plugin.jump-to.show-clion"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "rider"
+submenu = "Jump To"
+when = "plugin.jump-to.show-rider"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "rubymine"
+submenu = "Jump To"
+when = "plugin.jump-to.show-rubymine"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "phpstorm"
+submenu = "Jump To"
+when = "plugin.jump-to.show-phpstorm"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "datagrip"
+submenu = "Jump To"
+when = "plugin.jump-to.show-datagrip"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "rustrover"
+submenu = "Jump To"
+when = "plugin.jump-to.show-rustrover"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "android-studio"
+submenu = "Jump To"
+when = "plugin.jump-to.show-android-studio"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "data-spell"
+submenu = "Jump To"
+when = "plugin.jump-to.show-data-spell"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "aqua"
+submenu = "Jump To"
+when = "plugin.jump-to.show-aqua"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "appcode"
+submenu = "Jump To"
+when = "plugin.jump-to.show-appcode"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "vscode"
+submenu = "Jump To"
+when = "plugin.jump-to.show-vscode"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "cursor"
+submenu = "Jump To"
+when = "plugin.jump-to.show-cursor"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "vscodium"
+submenu = "Jump To"
+when = "plugin.jump-to.show-vscodium"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "codebuddy"
+submenu = "Jump To"
+when = "plugin.jump-to.show-codebuddy"

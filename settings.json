@@ -1,0 +1,41 @@
+{
+  "properties": {
+    "targets": {
+      "type": "array",
+      "title": "Editors",
+      "description": "Add a row for an editor to override its executable path or hide it from the Jump To menu. Editors without a row use the built-in default launcher and visibility.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Editor",
+            "enum": [
+              "idea", "pycharm", "webstorm", "goland", "clion", "rider", "rubymine",
+              "phpstorm", "datagrip", "rustrover", "android-studio", "data-spell",
+              "aqua", "appcode", "vscode", "cursor", "vscodium", "codebuddy"
+            ],
+            "default": "idea"
+          },
+          "path": {
+            "type": "string",
+            "title": "Executable path",
+            "default": ""
+          },
+          "show": {
+            "type": "boolean",
+            "title": "Show in menu",
+            "default": true
+          }
+        }
+      }
+    },
+    "bridge": {
+      "type": "string",
+      "title": "Bridge interpreter",
+      "description": "Which approved system interpreter runs the detached launcher. Auto tries python3, then sh, then cmd.",
+      "enum": ["auto", "python3", "sh", "cmd"],
+      "default": "auto"
+    }
+  }
+}
