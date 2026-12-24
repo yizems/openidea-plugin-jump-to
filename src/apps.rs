@@ -15,11 +15,21 @@ pub struct App {
 }
 
 const fn jb(id: &'static str, name: &'static str, exe: &'static str) -> App {
-    App { id, name, family: Family::JetBrains, default_exe: exe }
+    App {
+        id,
+        name,
+        family: Family::JetBrains,
+        default_exe: exe,
+    }
 }
 
 const fn vs(id: &'static str, name: &'static str, exe: &'static str) -> App {
-    App { id, name, family: Family::VsCode, default_exe: exe }
+    App {
+        id,
+        name,
+        family: Family::VsCode,
+        default_exe: exe,
+    }
 }
 
 /// JetBrains launchers first, then the VS Code family. Order is the menu order.
@@ -88,7 +98,11 @@ mod tests {
         let mut ids = std::collections::BTreeSet::new();
         for app in APPS {
             assert!(ids.insert(app.id), "duplicate app id {}", app.id);
-            assert!(!app.default_exe.is_empty(), "empty default exe for {}", app.id);
+            assert!(
+                !app.default_exe.is_empty(),
+                "empty default exe for {}",
+                app.id
+            );
         }
     }
 
@@ -102,6 +116,9 @@ mod tests {
 
     #[test]
     fn vscode_args_use_goto() {
-        assert_eq!(jump_args(Family::VsCode, "/proj", "/proj/a.rs", 0), ["/proj", "--goto", "/proj/a.rs:1:1"]);
+        assert_eq!(
+            jump_args(Family::VsCode, "/proj", "/proj/a.rs", 0),
+            ["/proj", "--goto", "/proj/a.rs:1:1"]
+        );
     }
 }

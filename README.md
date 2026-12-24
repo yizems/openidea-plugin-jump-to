@@ -24,9 +24,9 @@ OpenIDEA 的插件沙箱只允许启动 `process:<program>` 声明、且用户�
 
 ## 安装与授权
 
-当前版本：`0.1.0`（要求 OpenIDEA 插件 API `^1.26`）。
+当前版本：`0.1.1`（要求 OpenIDEA 插件 API `^1.26`）。
 
-1. 从 [Releases](https://github.com/yizems/openidea-plugin-jump-to/releases/latest) 下载 `jump-to-0.1.0.oiplugin`，在 OpenIDEA 的 `Settings › Plugins` 点击 `Install from Disk` 选择该文件安装。
+1. 从 [Releases](https://github.com/yizems/openidea-plugin-jump-to/releases/latest) 下载 `jump-to-0.1.1.oiplugin`，在 OpenIDEA 的 `Settings › Plugins` 点击 `Install from Disk` 选择该文件安装。
 2. 从源码构建：`openidea-plugin build`（需要 `wasm32-wasip2` target）；或 `cargo build --release --target wasm32-wasip2` 后把 `plugin.wasm` 放到 `dist/plugin.wasm`。开发时可用 `openidea-plugin link` 后点 Reload 加载目录。
 3. 首次安装时批准一个解释器：
    - **macOS**：`process:python3`（系统自带 `/usr/bin/python3`）。

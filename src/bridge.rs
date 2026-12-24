@@ -6,6 +6,7 @@
 //! IDE and exits immediately, so the IDE outlives the plugin call and is never
 //! killed by the host's process-tree cleanup.
 
+use openidea_plugin::host::{Child, Command};
 use openidea_plugin::{Error, host};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -46,12 +47,11 @@ const PY_DETACH: &str = concat!(
 );
 
 /// Finds an approved interpreter. `preference` is the `bridge` setting
-/// (`auto` tries python3 → sh → cmd); `cached` avoids probing on every command.
-pub fn detect(preference: &str, cached: Option<Interpreter>) -> Result<Interpreter, Error> {
+/// (`auto` tries python3 → sh → cmd). Probes are bounded to 200 ms each so a
+/// slow interpreter cannot consume the plugin's 5 s command budget.
+pub fn detect(preference: &str) -> Result<Interpreter, Error> {
     let order: Vec<Interpreter> = if let Some(specific) = Interpreter::from_name(preference) {
         vec![specific]
-    } else if let Some(hit) = cached {
-        vec![hit, Interpreter::Python3, Interpreter::Sh, Interpreter::Cmd]
     } else {
         Interpreter::ALL.to_vec()
     };
@@ -61,8 +61,10 @@ pub fn detect(preference: &str, cached: Option<Interpreter>) -> Result<Interpret
             Interpreter::Sh => vec!["-c".into(), ":".into()],
             Interpreter::Cmd => vec!["/c".into(), "exit".into(), "0".into()],
         };
-        if let Ok(out) = host::run_process(candidate.program(), &probe, None)
-            && out.status == Some(0)
+        let cmd = Command::new(candidate.program()).args(probe);
+        if let Ok(child) = host::start(&cmd, None)
+            && let Ok(chunk) = child.wait(200)
+            && chunk.status == Some(0)
         {
             return Ok(candidate);
         }
@@ -73,18 +75,24 @@ pub fn detect(preference: &str, cached: Option<Interpreter>) -> Result<Interpret
     ))
 }
 
-/// Launches `exe` with `args` detached from the host's process tree.
-pub fn launch(interpreter: Interpreter, exe: &str, args: &[String]) -> Result<(), Error> {
-    let argv = bridge_args(interpreter, exe, args);
-    let out = host::run_process(interpreter.program(), &argv, None)?;
-    match out.status {
-        Some(0) => Ok(()),
+/// Launches `exe` with `args` detached from the host's process tree and returns
+/// the child handle, which the caller must keep alive until the next launch.
+///
+/// `host::start` returns as soon as the interpreter is spawned instead of
+/// waiting for its pipes to close (which can take longer than the plugin's 5 s
+/// call deadline when a launcher is slow). A short `child_wait` still surfaces
+/// immediate failures such as a missing IDE executable.
+pub fn launch(interpreter: Interpreter, exe: &str, args: &[String]) -> Result<Child, Error> {
+    let cmd = Command::new(interpreter.program()).args(bridge_args(interpreter, exe, args));
+    let child = host::start(&cmd, None)?;
+    let chunk = child.wait(300)?;
+    match chunk.status {
+        Some(0) | None => Ok(child),
         Some(code) => Err(Error::Failed(format!(
             "{} failed with status {code}: {}",
             interpreter.program(),
-            out.stderr.trim()
+            chunk.stderr.trim()
         ))),
-        None => Err(Error::Failed("launcher was terminated".into())),
     }
 }
 
@@ -127,7 +135,10 @@ fn native_arg(arg: &str) -> String {
 }
 
 fn shell_quote(s: &str) -> String {
-    if !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric() || b"_-./:=@".contains(&b)) {
+    if !s.is_empty()
+        && s.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_-./:=@".contains(&b))
+    {
         s.to_owned()
     } else {
         format!("'{}'", s.replace('\'', "'\\''"))
@@ -152,7 +163,10 @@ mod tests {
     fn sh_uses_setsid_and_quotes_spaces() {
         let argv = bridge_args(Interpreter::Sh, "/opt/My IDE/idea", &["/my proj".into()]);
         assert_eq!(argv[0], "-c");
-        assert_eq!(argv[1], "setsid '/opt/My IDE/idea' '/my proj' </dev/null >/dev/null 2>&1 &");
+        assert_eq!(
+            argv[1],
+            "setsid '/opt/My IDE/idea' '/my proj' </dev/null >/dev/null 2>&1 &"
+        );
     }
 
     #[test]
@@ -163,7 +177,10 @@ mod tests {
 
     #[test]
     fn windows_drive_paths_get_native_separators() {
-        assert_eq!(native_arg("F:/projects/openidea/AGENTS.md"), r"F:\projects\openidea\AGENTS.md");
+        assert_eq!(
+            native_arg("F:/projects/openidea/AGENTS.md"),
+            r"F:\projects\openidea\AGENTS.md"
+        );
         assert_eq!(native_arg("--line"), "--line");
     }
 
@@ -171,5 +188,21 @@ mod tests {
     fn shell_quote_escapes_single_quotes() {
         assert_eq!(shell_quote("plain"), "plain");
         assert_eq!(shell_quote("it's"), "'it'\\''s'");
+    }
+
+    #[test]
+    fn detect_and_launch_use_non_blocking_start() {
+        use openidea_plugin::mock::MockHost;
+
+        let mock = MockHost::install().with_capabilities(&["process:python3"]);
+        assert_eq!(detect("auto").unwrap(), Interpreter::Python3);
+        let child = launch(Interpreter::Python3, "idea", &["/proj".into()]).unwrap();
+        assert_eq!(child.wait(0).unwrap().status, Some(0));
+        assert!(
+            detect("sh").is_err(),
+            "unapproved interpreter must not be selected"
+        );
+        drop(child);
+        drop(mock);
     }
 }

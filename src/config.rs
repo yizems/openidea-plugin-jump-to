@@ -15,7 +15,11 @@ struct TargetRow {
 
 impl Default for TargetRow {
     fn default() -> Self {
-        Self { id: String::new(), path: String::new(), show: true }
+        Self {
+            id: String::new(),
+            path: String::new(),
+            show: true,
+        }
     }
 }
 
@@ -81,7 +85,11 @@ mod tests {
         let cfg = Config {
             overrides: HashMap::from([(
                 "idea".into(),
-                TargetRow { id: "idea".into(), path: "/opt/idea/bin/idea".into(), show: false },
+                TargetRow {
+                    id: "idea".into(),
+                    path: "/opt/idea/bin/idea".into(),
+                    show: false,
+                },
             )]),
             bridge: "python3".into(),
         };

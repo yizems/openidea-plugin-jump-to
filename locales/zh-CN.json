@@ -1,5 +1,8 @@
 {
   "Jump To": "跳转到",
+  "Runs a short detached command to open another IDE; approve one interpreter on your platform.": "运行一条简短的分离式命令以打开另一个 IDE；请在你的平台上批准一个系统解释器。",
+  "Runs a short detached command to open another IDE (Linux).": "运行一条简短的分离式命令以打开另一个 IDE（Linux）。",
+  "Runs a short detached command to open another IDE (Windows, without Python).": "运行一条简短的分离式命令以打开另一个 IDE（Windows，无 Python 时）。",
   "Open the current project and file at the same line in another IDE from the editor context menu.": "从编辑器右键菜单在当前项目与同一行打开另一个 IDE。",
   "Jump To: Open Settings": "跳转到：打开设置",
   "Jump To: Open Permissions": "跳转到：打开权限",

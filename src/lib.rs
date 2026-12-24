@@ -11,18 +11,26 @@ mod config;
 use apps::App;
 use bridge::{Interpreter, detect, launch};
 use config::Config;
-use openidea_plugin::{Context, ContextValue, Error, Event, Invocation, Plugin, host, register_plugin};
+use openidea_plugin::host::Child;
+use openidea_plugin::{
+    Context, ContextValue, Error, Event, Invocation, Plugin, host, register_plugin,
+};
 
 #[derive(Default)]
 struct JumpTo {
     interpreter: Option<Interpreter>,
+    /// Kept alive so the host does not kill the interpreter before it detaches the IDE.
+    child: Option<Child>,
 }
 
 impl JumpTo {
     fn sync_contexts(&mut self) -> Result<(), Error> {
         let cfg = Config::load();
         for app in apps::APPS {
-            host::set_context(&format!("show-{}", app.id), ContextValue::Flag(cfg.visible(app)))?;
+            host::set_context(
+                &format!("show-{}", app.id),
+                ContextValue::Flag(cfg.visible(app)),
+            )?;
         }
         Ok(())
     }
@@ -32,20 +40,28 @@ impl JumpTo {
         let path = editor.path();
         let project = ctx.project().ok_or("no project is open")?;
         let folder = project.root()?;
-        let line = editor.selections()?.first().map(|r| r.start.line).unwrap_or(0);
+        let line = editor
+            .selections()?
+            .first()
+            .map(|r| r.start.line)
+            .unwrap_or(0);
 
         let cfg = Config::load();
         let exe = cfg.executable(app);
         let args = apps::jump_args(app.family, &folder, &path, line);
-        let interpreter = match detect(&cfg.bridge, self.interpreter) {
-            Ok(found) => found,
-            Err(err) => {
-                let _ = host::open_permissions();
-                return Err(err);
-            }
+        let interpreter = match self.interpreter {
+            Some(found) => found,
+            None => match detect(&cfg.bridge) {
+                Ok(found) => found,
+                Err(err) => {
+                    let _ = host::open_permissions();
+                    return Err(err);
+                }
+            },
         };
+        let child = launch(interpreter, &exe, &args)?;
         self.interpreter = Some(interpreter);
-        launch(interpreter, &exe, &args)?;
+        self.child = Some(child);
         Ok(Some(format!("{}: {}", app.name, path)))
     }
 }
@@ -60,12 +76,17 @@ impl Plugin for JumpTo {
             .iter()
             .any(|e| matches!(e, Event::Other { kind, .. } if kind == "settings-changed"))
         {
+            self.interpreter = None;
             let _ = self.sync_contexts();
         }
     }
 
-    fn run_command(&mut self, id: &str, ctx: &Invocation, _arg: Option<&str>) -> Result<Option<String>, Error> {
-        let _ = self.sync_contexts();
+    fn run_command(
+        &mut self,
+        id: &str,
+        ctx: &Invocation,
+        _arg: Option<&str>,
+    ) -> Result<Option<String>, Error> {
         match id {
             "open-settings" => host::open_settings(None).map(|()| None),
             "open-permissions" => host::open_permissions().map(|()| None),
