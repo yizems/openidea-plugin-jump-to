@@ -10,7 +10,7 @@ mod config;
 
 use apps::App;
 use bridge::{Interpreter, detect, launch};
-use config::{bridge, executable, visible};
+use config::{Config, bridge};
 use openidea_plugin::host::Child;
 use openidea_plugin::{
     Context, ContextValue, Error, Event, Invocation, Plugin, host, register_plugin,
@@ -25,12 +25,20 @@ struct JumpTo {
 }
 
 impl JumpTo {
+    /// Publishes the ordered visible IDEs as `slot-N` context keys. The menu
+    /// contributions test `plugin.jump-to.slot-N == '<id>'`, so both the order
+    /// and the visibility of the Jump To submenu follow the settings list.
     fn sync_contexts(&mut self) -> Result<(), Error> {
-        for app in apps::APPS {
+        let cfg = Config::load();
+        let slots = cfg.visible_slots();
+        for (index, id) in slots.iter().enumerate() {
             host::set_context(
-                &format!("show-{}", app.id),
-                ContextValue::Flag(visible(app)),
+                &format!("slot-{}", index + 1),
+                ContextValue::Text((*id).to_owned()),
             )?;
+        }
+        for n in slots.len() + 1..=apps::APPS.len() {
+            host::remove_context(&format!("slot-{n}"));
         }
         Ok(())
     }
@@ -46,7 +54,8 @@ impl JumpTo {
             .map(|r| r.start.line)
             .unwrap_or(0);
 
-        let exe = executable(app);
+        let cfg = Config::load();
+        let exe = cfg.executable(app);
         let args = apps::jump_args(app.family, &folder, &path, line);
         let interpreter = match self.interpreter {
             Some(found) => found,
@@ -107,3 +116,36 @@ impl Plugin for JumpTo {
 }
 
 register_plugin!(JumpTo);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use openidea_plugin::mock::MockHost;
+
+    #[test]
+    fn menu_slots_follow_settings_order_and_visibility() {
+        let mock = MockHost::install();
+        mock.set_setting(
+            "targets",
+            r#"[{"id":"codebuddy","path":"","show":true},{"id":"idea","path":"","show":false},{"id":"cursor","path":"","show":true}]"#,
+        );
+        let mut plugin = JumpTo::default();
+        plugin.sync_contexts().unwrap();
+        let keys = mock.context_keys();
+        assert_eq!(
+            keys.get("slot-1"),
+            Some(&ContextValue::Text("codebuddy".into()))
+        );
+        assert_eq!(
+            keys.get("slot-2"),
+            Some(&ContextValue::Text("cursor".into()))
+        );
+        assert!(!keys.contains_key("slot-3"));
+
+        mock.set_setting("targets", r#"[{"id":"idea","path":"","show":true}]"#);
+        plugin.sync_contexts().unwrap();
+        let keys = mock.context_keys();
+        assert_eq!(keys.get("slot-1"), Some(&ContextValue::Text("idea".into())));
+        assert!(!keys.contains_key("slot-2"));
+    }
+}
