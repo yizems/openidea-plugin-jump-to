@@ -40,13 +40,12 @@ OpenIDEA 的插件沙箱只允许启动 `process:<program>` 声明、且用户�
 
 Settings › Tools › Jump To（`engines.openidea = "^1.26"` 的 `group = "tools"`）：
 
-- **Bridge interpreter**：`auto`（默认，依次尝试 `python3` → `sh` → `cmd`），或固定一个解释器。
-- **Editors**：表格式配置，每行对应一个 IDE：
-  - `Editor`：IDE 的 id（18 个枚举值）。
+- **Bridge**：`Bridge interpreter` 可选 `auto`（默认，依次尝试 `python3` → `sh` → `cmd`），或固定一个解释器。
+- **18 个 IDE 全部平铺列出**，每个 IDE 一节，提供两个字段：
   - `Executable path`：留空时使用内置默认启动器名（在 `PATH` 中查找）；填绝对路径则直接运行该路径。
   - `Show in menu`：是否在右键子菜单中显示。
 
-默认显示 8 个主流 IDE：`idea`、`pycharm`、`webstorm`、`goland`、`clion`、`rustrover`、`vscode`、`codebuddy`。要隐藏其中一个，或显示其余 IDE，添加一行并设置 `Show in menu` 即可。菜单显隐由 `host::set_context` 同步到 `plugin.jump-to.show-<id>`，插件在启动后与设置变更时刷新。
+默认显示 8 个主流 IDE：`idea`、`pycharm`、`webstorm`、`goland`、`clion`、`rustrover`、`vscode`、`codebuddy`。勾选/取消任意 IDE 的 `Show in menu` 即可调整菜单，无需添加行。菜单显隐由 `host::set_context` 同步到 `plugin.jump-to.show-<id>`，插件在启动后与设置变更时刷新。
 
 ### 命令行参数与可执行文件
 

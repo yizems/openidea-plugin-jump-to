@@ -10,7 +10,7 @@ mod config;
 
 use apps::App;
 use bridge::{Interpreter, detect, launch};
-use config::Config;
+use config::{bridge, executable, visible};
 use openidea_plugin::host::Child;
 use openidea_plugin::{
     Context, ContextValue, Error, Event, Invocation, Plugin, host, register_plugin,
@@ -26,11 +26,10 @@ struct JumpTo {
 
 impl JumpTo {
     fn sync_contexts(&mut self) -> Result<(), Error> {
-        let cfg = Config::load();
         for app in apps::APPS {
             host::set_context(
                 &format!("show-{}", app.id),
-                ContextValue::Flag(cfg.visible(app)),
+                ContextValue::Flag(visible(app)),
             )?;
         }
         Ok(())
@@ -47,12 +46,11 @@ impl JumpTo {
             .map(|r| r.start.line)
             .unwrap_or(0);
 
-        let cfg = Config::load();
-        let exe = cfg.executable(app);
+        let exe = executable(app);
         let args = apps::jump_args(app.family, &folder, &path, line);
         let interpreter = match self.interpreter {
             Some(found) => found,
-            None => match detect(&cfg.bridge) {
+            None => match detect(&bridge()) {
                 Ok(found) => found,
                 Err(err) => {
                     let _ = host::open_permissions();

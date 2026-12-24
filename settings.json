@@ -1,41 +1,48 @@
 {
   "properties": {
-    "targets": {
-      "type": "array",
-      "title": "Editors",
-      "description": "Add a row for an editor to override its executable path or hide it from the Jump To menu. Editors without a row use the built-in default launcher and visibility.",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Editor",
-            "enum": [
-              "idea", "pycharm", "webstorm", "goland", "clion", "rider", "rubymine",
-              "phpstorm", "datagrip", "rustrover", "android-studio", "data-spell",
-              "aqua", "appcode", "vscode", "cursor", "vscodium", "codebuddy"
-            ],
-            "default": "idea"
-          },
-          "path": {
-            "type": "string",
-            "title": "Executable path",
-            "default": ""
-          },
-          "show": {
-            "type": "boolean",
-            "title": "Show in menu",
-            "default": true
-          }
-        }
-      }
-    },
     "bridge": {
       "type": "string",
       "title": "Bridge interpreter",
+      "group": "Bridge",
       "description": "Which approved system interpreter runs the detached launcher. Auto tries python3, then sh, then cmd.",
       "enum": ["auto", "python3", "sh", "cmd"],
       "default": "auto"
-    }
+    },
+    "idea.path": { "type": "string", "title": "Executable path", "group": "IntelliJ IDEA", "default": "" },
+    "idea.show": { "type": "boolean", "title": "Show in menu", "group": "IntelliJ IDEA", "default": true },
+    "pycharm.path": { "type": "string", "title": "Executable path", "group": "PyCharm", "default": "" },
+    "pycharm.show": { "type": "boolean", "title": "Show in menu", "group": "PyCharm", "default": true },
+    "webstorm.path": { "type": "string", "title": "Executable path", "group": "WebStorm", "default": "" },
+    "webstorm.show": { "type": "boolean", "title": "Show in menu", "group": "WebStorm", "default": true },
+    "goland.path": { "type": "string", "title": "Executable path", "group": "GoLand", "default": "" },
+    "goland.show": { "type": "boolean", "title": "Show in menu", "group": "GoLand", "default": true },
+    "clion.path": { "type": "string", "title": "Executable path", "group": "CLion", "default": "" },
+    "clion.show": { "type": "boolean", "title": "Show in menu", "group": "CLion", "default": true },
+    "rider.path": { "type": "string", "title": "Executable path", "group": "Rider", "default": "" },
+    "rider.show": { "type": "boolean", "title": "Show in menu", "group": "Rider", "default": false },
+    "rubymine.path": { "type": "string", "title": "Executable path", "group": "RubyMine", "default": "" },
+    "rubymine.show": { "type": "boolean", "title": "Show in menu", "group": "RubyMine", "default": false },
+    "phpstorm.path": { "type": "string", "title": "Executable path", "group": "PhpStorm", "default": "" },
+    "phpstorm.show": { "type": "boolean", "title": "Show in menu", "group": "PhpStorm", "default": false },
+    "datagrip.path": { "type": "string", "title": "Executable path", "group": "DataGrip", "default": "" },
+    "datagrip.show": { "type": "boolean", "title": "Show in menu", "group": "DataGrip", "default": false },
+    "rustrover.path": { "type": "string", "title": "Executable path", "group": "RustRover", "default": "" },
+    "rustrover.show": { "type": "boolean", "title": "Show in menu", "group": "RustRover", "default": true },
+    "android-studio.path": { "type": "string", "title": "Executable path", "group": "Android Studio", "default": "" },
+    "android-studio.show": { "type": "boolean", "title": "Show in menu", "group": "Android Studio", "default": false },
+    "data-spell.path": { "type": "string", "title": "Executable path", "group": "DataSpell", "default": "" },
+    "data-spell.show": { "type": "boolean", "title": "Show in menu", "group": "DataSpell", "default": false },
+    "aqua.path": { "type": "string", "title": "Executable path", "group": "Aqua", "default": "" },
+    "aqua.show": { "type": "boolean", "title": "Show in menu", "group": "Aqua", "default": false },
+    "appcode.path": { "type": "string", "title": "Executable path", "group": "AppCode", "default": "" },
+    "appcode.show": { "type": "boolean", "title": "Show in menu", "group": "AppCode", "default": false },
+    "vscode.path": { "type": "string", "title": "Executable path", "group": "Visual Studio Code", "default": "" },
+    "vscode.show": { "type": "boolean", "title": "Show in menu", "group": "Visual Studio Code", "default": true },
+    "cursor.path": { "type": "string", "title": "Executable path", "group": "Cursor", "default": "" },
+    "cursor.show": { "type": "boolean", "title": "Show in menu", "group": "Cursor", "default": false },
+    "vscodium.path": { "type": "string", "title": "Executable path", "group": "VSCodium", "default": "" },
+    "vscodium.show": { "type": "boolean", "title": "Show in menu", "group": "VSCodium", "default": false },
+    "codebuddy.path": { "type": "string", "title": "Executable path", "group": "CodeBuddy", "default": "" },
+    "codebuddy.show": { "type": "boolean", "title": "Show in menu", "group": "CodeBuddy", "default": true }
   }
 }
