@@ -24,6 +24,14 @@ struct JumpTo {
     children: Vec<Child>,
 }
 
+/// Menu commands are `slot-<N>-<app-id>`; everything else is a plain command id.
+fn app_id_for_command(id: &str) -> &str {
+    id.strip_prefix("slot-")
+        .and_then(|rest| rest.split_once('-'))
+        .map(|(_, app_id)| app_id)
+        .unwrap_or(id)
+}
+
 impl JumpTo {
     /// Publishes the ordered visible IDEs as `slot-N` context keys. The menu
     /// contributions test `plugin.jump-to.slot-N == '<id>'`, so both the order
@@ -107,7 +115,7 @@ impl Plugin for JumpTo {
         match id {
             "open-settings" => host::open_settings(None).map(|()| None),
             "open-permissions" => host::open_permissions().map(|()| None),
-            other => match apps::app_by_id(other) {
+            other => match apps::app_by_id(app_id_for_command(other)) {
                 Some(app) => self.open_app(app, ctx),
                 None => Err(Error::NotFound(format!("command {other}"))),
             },
@@ -121,6 +129,17 @@ register_plugin!(JumpTo);
 mod tests {
     use super::*;
     use openidea_plugin::mock::MockHost;
+
+    #[test]
+    fn slot_commands_resolve_to_app_ids() {
+        assert_eq!(app_id_for_command("slot-1-idea"), "idea");
+        assert_eq!(
+            app_id_for_command("slot-18-android-studio"),
+            "android-studio"
+        );
+        assert_eq!(app_id_for_command("slot-12-data-spell"), "data-spell");
+        assert_eq!(app_id_for_command("open-settings"), "open-settings");
+    }
 
     #[test]
     fn menu_slots_follow_settings_order_and_visibility() {

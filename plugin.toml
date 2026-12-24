@@ -1,339 +1,339 @@
 id = "jump-to"
 name = "Jump To"
-version = "0.1.2"
+version = "0.1.3"
 description = "Open the current project and file at the same line in another IDE from the editor context menu."
 authors = ["yz"]
 engines.openidea = "^1.26"
 wasm = "dist/plugin.wasm"
 activation = ["on-startup-finished", "on-event:settings-changed"]
 
-# Each slot is driven by the plugin.jump-to.slot-N context key, set from the
-# ordered "targets" rows in Settings › Tools › Jump To.
+# One command per (slot, IDE) pair keeps UI declaration keys unique; the
+# plugin.jump-to.slot-N context key selects which IDE occupies each slot.
 contributes.menus = [
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'codebuddy'" },
-  { menu = "editor.context", command = "idea", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'idea'" },
-  { menu = "editor.context", command = "pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'pycharm'" },
-  { menu = "editor.context", command = "webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'webstorm'" },
-  { menu = "editor.context", command = "goland", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'goland'" },
-  { menu = "editor.context", command = "clion", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'clion'" },
-  { menu = "editor.context", command = "rider", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'rider'" },
-  { menu = "editor.context", command = "rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'rubymine'" },
-  { menu = "editor.context", command = "phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'phpstorm'" },
-  { menu = "editor.context", command = "datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'datagrip'" },
-  { menu = "editor.context", command = "rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'rustrover'" },
-  { menu = "editor.context", command = "android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'android-studio'" },
-  { menu = "editor.context", command = "data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'data-spell'" },
-  { menu = "editor.context", command = "aqua", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'aqua'" },
-  { menu = "editor.context", command = "appcode", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'appcode'" },
-  { menu = "editor.context", command = "vscode", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'vscode'" },
-  { menu = "editor.context", command = "cursor", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'cursor'" },
-  { menu = "editor.context", command = "vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'vscodium'" },
-  { menu = "editor.context", command = "codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-1-idea", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'idea'" },
+  { menu = "editor.context", command = "slot-1-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-1-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-1-goland", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'goland'" },
+  { menu = "editor.context", command = "slot-1-clion", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'clion'" },
+  { menu = "editor.context", command = "slot-1-rider", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'rider'" },
+  { menu = "editor.context", command = "slot-1-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-1-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-1-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-1-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-1-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-1-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-1-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'aqua'" },
+  { menu = "editor.context", command = "slot-1-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'appcode'" },
+  { menu = "editor.context", command = "slot-1-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'vscode'" },
+  { menu = "editor.context", command = "slot-1-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'cursor'" },
+  { menu = "editor.context", command = "slot-1-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-1-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-1 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-2-idea", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'idea'" },
+  { menu = "editor.context", command = "slot-2-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-2-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-2-goland", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'goland'" },
+  { menu = "editor.context", command = "slot-2-clion", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'clion'" },
+  { menu = "editor.context", command = "slot-2-rider", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'rider'" },
+  { menu = "editor.context", command = "slot-2-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-2-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-2-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-2-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-2-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-2-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-2-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'aqua'" },
+  { menu = "editor.context", command = "slot-2-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'appcode'" },
+  { menu = "editor.context", command = "slot-2-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'vscode'" },
+  { menu = "editor.context", command = "slot-2-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'cursor'" },
+  { menu = "editor.context", command = "slot-2-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-2-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-2 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-3-idea", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'idea'" },
+  { menu = "editor.context", command = "slot-3-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-3-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-3-goland", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'goland'" },
+  { menu = "editor.context", command = "slot-3-clion", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'clion'" },
+  { menu = "editor.context", command = "slot-3-rider", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'rider'" },
+  { menu = "editor.context", command = "slot-3-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-3-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-3-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-3-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-3-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-3-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-3-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'aqua'" },
+  { menu = "editor.context", command = "slot-3-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'appcode'" },
+  { menu = "editor.context", command = "slot-3-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'vscode'" },
+  { menu = "editor.context", command = "slot-3-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'cursor'" },
+  { menu = "editor.context", command = "slot-3-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-3-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-3 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-4-idea", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'idea'" },
+  { menu = "editor.context", command = "slot-4-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-4-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-4-goland", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'goland'" },
+  { menu = "editor.context", command = "slot-4-clion", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'clion'" },
+  { menu = "editor.context", command = "slot-4-rider", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'rider'" },
+  { menu = "editor.context", command = "slot-4-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-4-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-4-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-4-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-4-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-4-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-4-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'aqua'" },
+  { menu = "editor.context", command = "slot-4-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'appcode'" },
+  { menu = "editor.context", command = "slot-4-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'vscode'" },
+  { menu = "editor.context", command = "slot-4-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'cursor'" },
+  { menu = "editor.context", command = "slot-4-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-4-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-4 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-5-idea", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'idea'" },
+  { menu = "editor.context", command = "slot-5-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-5-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-5-goland", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'goland'" },
+  { menu = "editor.context", command = "slot-5-clion", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'clion'" },
+  { menu = "editor.context", command = "slot-5-rider", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'rider'" },
+  { menu = "editor.context", command = "slot-5-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-5-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-5-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-5-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-5-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-5-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-5-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'aqua'" },
+  { menu = "editor.context", command = "slot-5-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'appcode'" },
+  { menu = "editor.context", command = "slot-5-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'vscode'" },
+  { menu = "editor.context", command = "slot-5-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'cursor'" },
+  { menu = "editor.context", command = "slot-5-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-5-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-5 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-6-idea", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'idea'" },
+  { menu = "editor.context", command = "slot-6-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-6-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-6-goland", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'goland'" },
+  { menu = "editor.context", command = "slot-6-clion", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'clion'" },
+  { menu = "editor.context", command = "slot-6-rider", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'rider'" },
+  { menu = "editor.context", command = "slot-6-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-6-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-6-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-6-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-6-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-6-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-6-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'aqua'" },
+  { menu = "editor.context", command = "slot-6-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'appcode'" },
+  { menu = "editor.context", command = "slot-6-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'vscode'" },
+  { menu = "editor.context", command = "slot-6-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'cursor'" },
+  { menu = "editor.context", command = "slot-6-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-6-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-6 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-7-idea", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'idea'" },
+  { menu = "editor.context", command = "slot-7-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-7-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-7-goland", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'goland'" },
+  { menu = "editor.context", command = "slot-7-clion", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'clion'" },
+  { menu = "editor.context", command = "slot-7-rider", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'rider'" },
+  { menu = "editor.context", command = "slot-7-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-7-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-7-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-7-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-7-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-7-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-7-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'aqua'" },
+  { menu = "editor.context", command = "slot-7-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'appcode'" },
+  { menu = "editor.context", command = "slot-7-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'vscode'" },
+  { menu = "editor.context", command = "slot-7-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'cursor'" },
+  { menu = "editor.context", command = "slot-7-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-7-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-7 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-8-idea", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'idea'" },
+  { menu = "editor.context", command = "slot-8-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-8-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-8-goland", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'goland'" },
+  { menu = "editor.context", command = "slot-8-clion", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'clion'" },
+  { menu = "editor.context", command = "slot-8-rider", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'rider'" },
+  { menu = "editor.context", command = "slot-8-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-8-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-8-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-8-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-8-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-8-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-8-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'aqua'" },
+  { menu = "editor.context", command = "slot-8-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'appcode'" },
+  { menu = "editor.context", command = "slot-8-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'vscode'" },
+  { menu = "editor.context", command = "slot-8-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'cursor'" },
+  { menu = "editor.context", command = "slot-8-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-8-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-8 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-9-idea", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'idea'" },
+  { menu = "editor.context", command = "slot-9-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-9-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-9-goland", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'goland'" },
+  { menu = "editor.context", command = "slot-9-clion", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'clion'" },
+  { menu = "editor.context", command = "slot-9-rider", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'rider'" },
+  { menu = "editor.context", command = "slot-9-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-9-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-9-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-9-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-9-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-9-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-9-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'aqua'" },
+  { menu = "editor.context", command = "slot-9-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'appcode'" },
+  { menu = "editor.context", command = "slot-9-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'vscode'" },
+  { menu = "editor.context", command = "slot-9-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'cursor'" },
+  { menu = "editor.context", command = "slot-9-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-9-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-9 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-10-idea", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'idea'" },
+  { menu = "editor.context", command = "slot-10-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-10-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-10-goland", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'goland'" },
+  { menu = "editor.context", command = "slot-10-clion", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'clion'" },
+  { menu = "editor.context", command = "slot-10-rider", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'rider'" },
+  { menu = "editor.context", command = "slot-10-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-10-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-10-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-10-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-10-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-10-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-10-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'aqua'" },
+  { menu = "editor.context", command = "slot-10-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'appcode'" },
+  { menu = "editor.context", command = "slot-10-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'vscode'" },
+  { menu = "editor.context", command = "slot-10-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'cursor'" },
+  { menu = "editor.context", command = "slot-10-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-10-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-10 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-11-idea", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'idea'" },
+  { menu = "editor.context", command = "slot-11-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-11-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-11-goland", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'goland'" },
+  { menu = "editor.context", command = "slot-11-clion", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'clion'" },
+  { menu = "editor.context", command = "slot-11-rider", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'rider'" },
+  { menu = "editor.context", command = "slot-11-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-11-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-11-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-11-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-11-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-11-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-11-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'aqua'" },
+  { menu = "editor.context", command = "slot-11-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'appcode'" },
+  { menu = "editor.context", command = "slot-11-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'vscode'" },
+  { menu = "editor.context", command = "slot-11-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'cursor'" },
+  { menu = "editor.context", command = "slot-11-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-11-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-11 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-12-idea", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'idea'" },
+  { menu = "editor.context", command = "slot-12-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-12-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-12-goland", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'goland'" },
+  { menu = "editor.context", command = "slot-12-clion", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'clion'" },
+  { menu = "editor.context", command = "slot-12-rider", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'rider'" },
+  { menu = "editor.context", command = "slot-12-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-12-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-12-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-12-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-12-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-12-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-12-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'aqua'" },
+  { menu = "editor.context", command = "slot-12-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'appcode'" },
+  { menu = "editor.context", command = "slot-12-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'vscode'" },
+  { menu = "editor.context", command = "slot-12-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'cursor'" },
+  { menu = "editor.context", command = "slot-12-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-12-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-12 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-13-idea", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'idea'" },
+  { menu = "editor.context", command = "slot-13-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-13-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-13-goland", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'goland'" },
+  { menu = "editor.context", command = "slot-13-clion", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'clion'" },
+  { menu = "editor.context", command = "slot-13-rider", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'rider'" },
+  { menu = "editor.context", command = "slot-13-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-13-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-13-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-13-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-13-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-13-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-13-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'aqua'" },
+  { menu = "editor.context", command = "slot-13-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'appcode'" },
+  { menu = "editor.context", command = "slot-13-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'vscode'" },
+  { menu = "editor.context", command = "slot-13-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'cursor'" },
+  { menu = "editor.context", command = "slot-13-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-13-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-13 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-14-idea", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'idea'" },
+  { menu = "editor.context", command = "slot-14-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-14-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-14-goland", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'goland'" },
+  { menu = "editor.context", command = "slot-14-clion", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'clion'" },
+  { menu = "editor.context", command = "slot-14-rider", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'rider'" },
+  { menu = "editor.context", command = "slot-14-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-14-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-14-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-14-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-14-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-14-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-14-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'aqua'" },
+  { menu = "editor.context", command = "slot-14-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'appcode'" },
+  { menu = "editor.context", command = "slot-14-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'vscode'" },
+  { menu = "editor.context", command = "slot-14-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'cursor'" },
+  { menu = "editor.context", command = "slot-14-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-14-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-14 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-15-idea", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'idea'" },
+  { menu = "editor.context", command = "slot-15-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-15-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-15-goland", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'goland'" },
+  { menu = "editor.context", command = "slot-15-clion", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'clion'" },
+  { menu = "editor.context", command = "slot-15-rider", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'rider'" },
+  { menu = "editor.context", command = "slot-15-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-15-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-15-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-15-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-15-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-15-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-15-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'aqua'" },
+  { menu = "editor.context", command = "slot-15-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'appcode'" },
+  { menu = "editor.context", command = "slot-15-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'vscode'" },
+  { menu = "editor.context", command = "slot-15-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'cursor'" },
+  { menu = "editor.context", command = "slot-15-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-15-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-15 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-16-idea", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'idea'" },
+  { menu = "editor.context", command = "slot-16-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-16-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-16-goland", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'goland'" },
+  { menu = "editor.context", command = "slot-16-clion", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'clion'" },
+  { menu = "editor.context", command = "slot-16-rider", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'rider'" },
+  { menu = "editor.context", command = "slot-16-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-16-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-16-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-16-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-16-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-16-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-16-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'aqua'" },
+  { menu = "editor.context", command = "slot-16-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'appcode'" },
+  { menu = "editor.context", command = "slot-16-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'vscode'" },
+  { menu = "editor.context", command = "slot-16-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'cursor'" },
+  { menu = "editor.context", command = "slot-16-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-16-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-16 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-17-idea", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'idea'" },
+  { menu = "editor.context", command = "slot-17-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-17-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-17-goland", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'goland'" },
+  { menu = "editor.context", command = "slot-17-clion", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'clion'" },
+  { menu = "editor.context", command = "slot-17-rider", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'rider'" },
+  { menu = "editor.context", command = "slot-17-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-17-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-17-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-17-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-17-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-17-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-17-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'aqua'" },
+  { menu = "editor.context", command = "slot-17-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'appcode'" },
+  { menu = "editor.context", command = "slot-17-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'vscode'" },
+  { menu = "editor.context", command = "slot-17-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'cursor'" },
+  { menu = "editor.context", command = "slot-17-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-17-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-17 == 'codebuddy'" },
+  { menu = "editor.context", command = "slot-18-idea", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'idea'" },
+  { menu = "editor.context", command = "slot-18-pycharm", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'pycharm'" },
+  { menu = "editor.context", command = "slot-18-webstorm", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'webstorm'" },
+  { menu = "editor.context", command = "slot-18-goland", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'goland'" },
+  { menu = "editor.context", command = "slot-18-clion", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'clion'" },
+  { menu = "editor.context", command = "slot-18-rider", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'rider'" },
+  { menu = "editor.context", command = "slot-18-rubymine", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'rubymine'" },
+  { menu = "editor.context", command = "slot-18-phpstorm", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'phpstorm'" },
+  { menu = "editor.context", command = "slot-18-datagrip", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'datagrip'" },
+  { menu = "editor.context", command = "slot-18-rustrover", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'rustrover'" },
+  { menu = "editor.context", command = "slot-18-android-studio", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'android-studio'" },
+  { menu = "editor.context", command = "slot-18-data-spell", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'data-spell'" },
+  { menu = "editor.context", command = "slot-18-aqua", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'aqua'" },
+  { menu = "editor.context", command = "slot-18-appcode", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'appcode'" },
+  { menu = "editor.context", command = "slot-18-vscode", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'vscode'" },
+  { menu = "editor.context", command = "slot-18-cursor", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'cursor'" },
+  { menu = "editor.context", command = "slot-18-vscodium", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'vscodium'" },
+  { menu = "editor.context", command = "slot-18-codebuddy", submenu = "Jump To", when = "plugin.jump-to.slot-18 == 'codebuddy'" },
 ]
 
 [capabilities]
@@ -361,91 +361,1621 @@ title = "Jump To: Open Permissions"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "idea"
+id = "slot-1-idea"
 title = "IntelliJ IDEA"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "pycharm"
+id = "slot-1-pycharm"
 title = "PyCharm"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "webstorm"
+id = "slot-1-webstorm"
 title = "WebStorm"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "goland"
+id = "slot-1-goland"
 title = "GoLand"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "clion"
+id = "slot-1-clion"
 title = "CLion"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "rider"
+id = "slot-1-rider"
 title = "Rider"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "rubymine"
+id = "slot-1-rubymine"
 title = "RubyMine"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "phpstorm"
+id = "slot-1-phpstorm"
 title = "PhpStorm"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "datagrip"
+id = "slot-1-datagrip"
 title = "DataGrip"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "rustrover"
+id = "slot-1-rustrover"
 title = "RustRover"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "android-studio"
+id = "slot-1-android-studio"
 title = "Android Studio"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "data-spell"
+id = "slot-1-data-spell"
 title = "DataSpell"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "aqua"
+id = "slot-1-aqua"
 title = "Aqua"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "appcode"
+id = "slot-1-appcode"
 title = "AppCode"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "vscode"
+id = "slot-1-vscode"
 title = "Visual Studio Code"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "cursor"
+id = "slot-1-cursor"
 title = "Cursor"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "vscodium"
+id = "slot-1-vscodium"
 title = "VSCodium"
 category = "Jump To"
 
 [[contributes.commands]]
-id = "codebuddy"
+id = "slot-1-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-2-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-3-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-4-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-5-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-6-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-7-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-8-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-9-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-10-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-11-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-12-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-13-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-14-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-15-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-16-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-17-codebuddy"
+title = "CodeBuddy"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-idea"
+title = "IntelliJ IDEA"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-pycharm"
+title = "PyCharm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-webstorm"
+title = "WebStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-goland"
+title = "GoLand"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-clion"
+title = "CLion"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-rider"
+title = "Rider"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-rubymine"
+title = "RubyMine"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-phpstorm"
+title = "PhpStorm"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-datagrip"
+title = "DataGrip"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-rustrover"
+title = "RustRover"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-android-studio"
+title = "Android Studio"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-data-spell"
+title = "DataSpell"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-aqua"
+title = "Aqua"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-appcode"
+title = "AppCode"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-vscode"
+title = "Visual Studio Code"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-cursor"
+title = "Cursor"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-vscodium"
+title = "VSCodium"
+category = "Jump To"
+
+[[contributes.commands]]
+id = "slot-18-codebuddy"
 title = "CodeBuddy"
 category = "Jump To"
