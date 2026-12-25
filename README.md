@@ -24,9 +24,9 @@ OpenIDEA 的插件沙箱只允许启动 `process:<program>` 声明、且用户�
 
 ## 安装与授权
 
-当前版本：`0.1.3`（要求 OpenIDEA 插件 API `^1.26`）。
+当前版本：`0.1.4`（要求 OpenIDEA 插件 API `^1.26`）。
 
-1. 从 [Releases](https://github.com/yizems/openidea-plugin-jump-to/releases/latest) 下载 `jump-to-0.1.3.oiplugin`，在 OpenIDEA 的 `Settings › Plugins` 点击 `Install from Disk` 选择该文件安装。
+1. 从 [Releases](https://github.com/yizems/openidea-plugin-jump-to/releases/latest) 下载 `jump-to-0.1.4.oiplugin`，在 OpenIDEA 的 `Settings › Plugins` 点击 `Install from Disk` 选择该文件安装。
 2. 从源码构建：`openidea-plugin build`（需要 `wasm32-wasip2` target）；或 `cargo build --release --target wasm32-wasip2` 后把 `plugin.wasm` 放到 `dist/plugin.wasm`。开发时可用 `openidea-plugin link` 后点 Reload 加载目录。
 3. 首次安装时批准一个解释器：
    - **macOS**：`process:python3`（系统自带 `/usr/bin/python3`）。
@@ -50,10 +50,10 @@ Settings › Tools › Jump To（`engines.openidea = "^1.26"` 的 `group = "tool
 
 ### 命令行参数与可执行文件
 
-与 `me` 分支的实现保持一致（行号 0-based）：
+从编辑器选区读取光标行列（均为 0-based），按目标 IDE 的参数基数转换，使跳转后光标落在同一行同一列：
 
-- JetBrains：`<folder> --line <line> --column 1 <file>`
-- VS Code 家族（含 CodeBuddy）：`<folder> --goto <file>:<line>:1`
+- JetBrains：`<folder> --line <line+1> --column <column> <file>`（`--line` 为 1-based，IDEA 的 `--column` 直接作为 0-based 列使用）
+- VS Code 家族（含 CodeBuddy）：`<folder> --goto <file>:<line+1>:<column+1>`（行、列均为 1-based）
 
 留空 `Executable path` 时，插件使用简短的 PATH 启动器名（`idea`、`pycharm`、`code`、`cursor`、`codium`、`buddycn` 等）。CodeBuddy CN 桌面版基于 VS Code 内核，默认名 `buddycn`；若 `buddycn` 不在 `PATH` 中，可在设置里填其应用内 CLI 的绝对路径，例如 macOS 的 `/Applications/CodeBuddy CN.app/Contents/Resources/app/bin/code`。其他 IDE 不在 `PATH` 时同理（例如 Windows 上 JetBrains 的 `idea64.exe`、macOS 上 Toolbox 脚本目录未导出）。IPC 传来的绝对路径使用 `/` 分隔符，插件会在传参前把 `X:/...` 还原为 `X:\...`，避免 JetBrains 的 Windows 启动器拒绝该目录。
 
