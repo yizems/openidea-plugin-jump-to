@@ -11,7 +11,7 @@ mod config;
 use apps::App;
 use bridge::{Interpreter, detect, launch};
 use config::{Config, bridge};
-use openidea_plugin::host::Child;
+use openidea_plugin::host::{Child, TextEditor};
 use openidea_plugin::{
     Context, ContextValue, Error, Event, Invocation, Plugin, host, register_plugin,
 };
@@ -30,6 +30,12 @@ fn app_id_for_command(id: &str) -> &str {
         .and_then(|rest| rest.split_once('-'))
         .map(|(_, app_id)| app_id)
         .unwrap_or(id)
+}
+
+/// The cursor's 0-based line and UTF-16 column from the focused editor.
+fn cursor(editor: &TextEditor) -> Result<(u32, u32), Error> {
+    let start = editor.selections()?.first().map(|r| r.start);
+    Ok(start.map_or((0, 0), |p| (p.line, p.character)))
 }
 
 impl JumpTo {
@@ -56,15 +62,11 @@ impl JumpTo {
         let path = editor.path();
         let project = ctx.project().ok_or("no project is open")?;
         let folder = project.root()?;
-        let line = editor
-            .selections()?
-            .first()
-            .map(|r| r.start.line)
-            .unwrap_or(0);
+        let (line, column) = cursor(&editor)?;
 
         let cfg = Config::load();
         let exe = cfg.executable(app);
-        let args = apps::jump_args(app.family, &folder, &path, line);
+        let args = apps::jump_args(app.family, &folder, &path, line, column);
         let interpreter = match self.interpreter {
             Some(found) => found,
             None => match detect(&bridge()) {
@@ -166,5 +168,16 @@ mod tests {
         let keys = mock.context_keys();
         assert_eq!(keys.get("slot-1"), Some(&ContextValue::Text("idea".into())));
         assert!(!keys.contains_key("slot-2"));
+    }
+
+    #[test]
+    fn cursor_reads_line_and_column_from_the_selection() {
+        let mock = MockHost::install();
+        mock.open_editor("/proj/a.rs", "rust", "fn main() {}", &[(41, 7, 41, 7)]);
+        let ctx = mock.invocation();
+        assert_eq!(cursor(&ctx.editor().unwrap()).unwrap(), (41, 7));
+
+        mock.open_editor("/proj/a.rs", "rust", "fn main() {}", &[]);
+        assert_eq!(cursor(&ctx.editor().unwrap()).unwrap(), (0, 0));
     }
 }

@@ -71,10 +71,14 @@ pub fn app_by_id(id: &str) -> Option<&'static App> {
 }
 
 /// Command-line arguments that open `folder` as the project and focus `file`
-/// at `line` (0-based, like IPC lines). Matches the desktop command's behavior:
-///   JetBrains: <folder> --line <line> --column 1 <file>
-///   VS Code:   <folder> --goto <file>:<line>:1
-pub fn jump_args(family: Family, folder: &str, file: &str, line: u32) -> Vec<String> {
+/// at the cursor's `line` and `column` (both 0-based, like IPC positions):
+///   JetBrains: <folder> --line <line> --column <column> <file>
+///   VS Code:   <folder> --goto <file>:<line>:<column>
+///
+/// JetBrains' `--line` is 1-based, while its `--column` is passed unchanged to
+/// a 0-based `OpenFileDescriptor`, so the column stays 0-based. VS Code's
+/// `--goto` takes both line and column as 1-based.
+pub fn jump_args(family: Family, folder: &str, file: &str, line: u32, column: u32) -> Vec<String> {
     let at = line.saturating_add(1).max(1);
     match family {
         Family::JetBrains => vec![
@@ -82,10 +86,14 @@ pub fn jump_args(family: Family, folder: &str, file: &str, line: u32) -> Vec<Str
             "--line".into(),
             at.to_string(),
             "--column".into(),
-            "1".into(),
+            column.to_string(),
             file.to_owned(),
         ],
-        Family::VsCode => vec![folder.to_owned(), "--goto".into(), format!("{file}:{at}:1")],
+        Family::VsCode => vec![
+            folder.to_owned(),
+            "--goto".into(),
+            format!("{file}:{at}:{}", column.saturating_add(1)),
+        ],
     }
 }
 
@@ -109,16 +117,16 @@ mod tests {
     #[test]
     fn jetbrains_args_use_line_and_column() {
         assert_eq!(
-            jump_args(Family::JetBrains, "/proj", "/proj/a.rs", 41),
-            ["/proj", "--line", "42", "--column", "1", "/proj/a.rs"]
+            jump_args(Family::JetBrains, "/proj", "/proj/a.rs", 41, 7),
+            ["/proj", "--line", "42", "--column", "7", "/proj/a.rs"]
         );
     }
 
     #[test]
     fn vscode_args_use_goto() {
         assert_eq!(
-            jump_args(Family::VsCode, "/proj", "/proj/a.rs", 0),
-            ["/proj", "--goto", "/proj/a.rs:1:1"]
+            jump_args(Family::VsCode, "/proj", "/proj/a.rs", 41, 7),
+            ["/proj", "--goto", "/proj/a.rs:42:8"]
         );
     }
 }
