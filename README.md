@@ -4,6 +4,10 @@
 
 这是 `me` 分支中 `src-tauri/src/commands/jump_to.rs` + `src/features/jumpTo/` 的插件化实现。插件不依赖任何桌面命令、不修改 IDE 源码，也不附带或生成任何桥接脚本、桥接二进制。
 
+<img width="1766" height="1622" alt="image" src="https://github.com/user-attachments/assets/5131cf11-f860-492c-a25a-935c3e44eb11" />
+<img width="1524" height="1466" alt="image" src="https://github.com/user-attachments/assets/4c044e78-ec62-4814-9045-2d627eae455a" />
+
+
 ## 为什么这样设计
 
 OpenIDEA 的插件沙箱只允许启动 `process:<program>` 声明、且用户批准并记录内容 hash 的程序（见 `crates/ide-extension/src/ledger.rs`）。如果为 18 个 IDE 各声明一个 `process:` 能力，就需要 18 次高危授权，IDE 升级或 Toolbox 脚本更新还会导致 hash 校验失败。
