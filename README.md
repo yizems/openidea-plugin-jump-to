@@ -2,7 +2,7 @@
 
 从编辑器右键菜单「Jump To」把当前项目与文件（同一行）在另一个 IDE 中打开，覆盖 14 个 JetBrains IDE 与 VS Code / Cursor / VSCodium / CodeBuddy。
 
-这是 `me` 分支中 `src-tauri/src/commands/jump_to.rs` + `src/features/jumpTo/` 的插件化实现。插件不依赖任何桌面命令、不修改 IDE 源码，也不附带或生成任何桥接脚本、桥接二进制。
+由于这样的设计不符合 openidea 的设计, 所以不会上架插件市场.
 
 <img width="1766" height="1622" alt="image" src="https://github.com/user-attachments/assets/5131cf11-f860-492c-a25a-935c3e44eb11" />
 <img width="1524" height="1466" alt="image" src="https://github.com/user-attachments/assets/4c044e78-ec62-4814-9045-2d627eae455a" />
